@@ -126,19 +126,19 @@ impl ::postgres::types::ToSql for Param {
 
 #[cfg(feature = "sqlite")]
 impl ::rusqlite::types::ToSql for Param {
-  fn to_sql(&self) -> ::rusqlite::Result<::rusqlite::types::ToSqlOutput<'_>> {
+  fn to_sql(&self, a: ::rusqlite::types::Assign<'_>) -> ::rusqlite::Result<()> {
     match self {
-      Param::Null      => ::rusqlite::types::Null.to_sql(),
-      Param::Bytes(v)  => v.to_sql(),
-      Param::SmallInt(v) => v.to_sql(),
-      Param::Int(v)    => v.to_sql(),
-      Param::BigInt(v) => v.to_sql(),
-      Param::Real(v)   => v.to_sql(),
-      Param::Double(v) => v.to_sql(),
-      Param::Text(v)   => v.to_sql(),
-      Param::NaiveDate(v) => v.to_sql(),
-      Param::NaiveDateTime(v) => v.to_sql(),
-      Param::Bool(v)   => v.to_sql(),
+      Param::Null      => a.assign_null(), // ::rusqlite::types::Null.to_sql(),
+      Param::Bytes(v)  => v.to_sql(a),
+      Param::SmallInt(v) => v.to_sql(a),
+      Param::Int(v)    => v.to_sql(a),
+      Param::BigInt(v) => v.to_sql(a),
+      Param::Real(v)   => v.to_sql(a),
+      Param::Double(v) => v.to_sql(a),
+      Param::Text(v)   => v.to_sql(a),
+      Param::NaiveDate(v) => v.to_sql(a),
+      Param::NaiveDateTime(v) => v.to_sql(a),
+      Param::Bool(v)   => v.to_sql(a),
     }
   }
 }
